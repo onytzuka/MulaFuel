@@ -1,0 +1,362 @@
+:root{
+  --bg:#0b0f19;
+  --card:#121a2a;
+  --card2:#0f1424;
+  --text:#e7eefc;
+  --muted:#a8b3cc;
+  --line:rgba(255,255,255,.08);
+  --accent:#ff2a2a; /* Mula red */
+  --radius:18px;
+  --shadow:0 16px 50px rgba(0,0,0,.45);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 700px at 20% 10%, rgba(255,0,70,.20), transparent 55%),
+    radial-gradient(1200px 700px at 80% 20%, rgba(70,120,255,.18), transparent 60%),
+    linear-gradient(180deg, #050816, #070b14 55%, #050816);
+  overflow-x:hidden;
+}
+
+/* Ensure any pseudo overlays never block clicks */
+body::before, body::after{pointer-events:none}
+
+/* Layout */
+.app{
+  max-width:1100px;
+  margin:0 auto;
+  padding:18px 18px 28px;
+}
+
+/* Top bar */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 18px;
+  background:rgba(10,14,26,.55);
+  border-bottom:1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+.brand{
+  font-weight:800;
+  letter-spacing:.2px;
+  font-size:22px;
+}
+.brand-mula{color:var(--accent)}
+.brand-fuel{color:#fff; opacity:.92}
+
+.iconBtn{
+  width:44px;
+  height:44px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.06);
+  color:var(--text);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+.iconBtn:active{transform:scale(.98)}
+
+/* Panels */
+.panel{padding-top:18px}
+.hidden{display:none !important;}
+
+.hero h1{margin:6px 0 6px; font-size:36px; line-height:1.1}
+.muted{color:var(--muted)}
+
+/* Filters */
+.filters{margin-top:16px; display:flex; flex-direction:column; gap:12px}
+.segmented{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.segBtn,.segBtn2{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.05);
+  color:var(--text);
+  padding:10px 14px;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:600;
+}
+.segBtn.active,.segBtn2.active{
+  border-color:rgba(255,42,42,.55);
+  box-shadow:0 0 0 3px rgba(255,42,42,.14);
+}
+.search{
+  width:100%;
+  padding:14px 14px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+  outline:none;
+}
+.search::placeholder{color:rgba(231,238,252,.45)}
+
+/* Grid */
+.grid{
+  margin-top:16px;
+  display:grid;
+  gap:14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 980px){
+  .grid{grid-template-columns: repeat(2, minmax(0, 1fr));}
+}
+@media (max-width: 600px){
+  .grid{grid-template-columns: 1fr;}
+  .hero h1{font-size:28px}
+}
+
+/* Cards */
+.card{
+  background:rgba(18,26,42,.72);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:16px;
+  box-shadow:var(--shadow);
+  backdrop-filter: blur(10px);
+}
+.recipeCard{
+  cursor:pointer;
+  transition: transform .12s ease, border-color .12s ease;
+}
+.recipeCard:hover{transform: translateY(-1px); border-color: rgba(255,255,255,.16)}
+.recipeTitle{font-size:18px; font-weight:800}
+
+.metaRow{display:flex; gap:8px; margin-top:8px}
+.badge{
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.04);
+  font-size:12px;
+  color:rgba(231,238,252,.85);
+}
+
+.pillRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+.pill{
+  padding:8px 12px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.04);
+  font-size:13px;
+}
+
+.recipeHead{margin-top:10px}
+.recipeHead h2{margin:10px 0 6px; font-size:26px}
+
+ul{margin:10px 0 0; padding-left:18px}
+li{margin:6px 0}
+
+.row{display:flex; gap:10px; align-items:center}
+.rowBetween{justify-content:space-between}
+
+/* Buttons */
+.btn{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.06);
+  color:var(--text);
+  padding:12px 14px;
+  border-radius:16px;
+  cursor:pointer;
+  font-weight:700;
+}
+.btn.primary{
+  background: linear-gradient(180deg, rgba(255,42,42,.95), rgba(255,42,42,.75));
+  border-color: rgba(255,42,42,.55);
+}
+.btn.ghost{
+  background:transparent;
+}
+.btn:active{transform:scale(.99)}
+.btn.full{width:100%}
+
+/* Step GIF */
+#stepGif{
+  width:100%;
+  margin-top:10px;
+  border-radius:18px;
+  border:1px solid var(--line);
+  background:rgba(0,0,0,.25);
+}
+
+/* ===============================
+   MODAL (FIXED) — hidden by default
+=============================== */
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+
+  display:none;                 /* ✅ closed by default */
+  align-items:center;
+  justify-content:center;
+
+  background: rgba(0,0,0,.45);
+  backdrop-filter: blur(10px);
+}
+.modal.open{
+  display:flex;                 /* ✅ only visible when open */
+}
+.modalCard{
+  width: min(520px, calc(100vw - 28px));
+  background: #0f1424;          /* ✅ solid, no opacity */
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:22px;
+  padding:18px;
+  box-shadow:0 35px 90px rgba(0,0,0,.65);
+}
+
+/* Settings rows */
+.modalTitle{margin:0}
+.rowSetting{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 0;
+  border-top:1px solid rgba(255,255,255,.06);
+}
+.rowSetting:first-of-type{border-top:none}
+
+.select, .input{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:14px;
+  outline:none;
+}
+
+/* Switch */
+.switch{position:relative; display:inline-block; width:46px; height:26px}
+.switch input{display:none}
+.slider{
+  position:absolute; cursor:pointer; inset:0;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:999px;
+  transition:.2s;
+}
+.slider:before{
+  content:"";
+  position:absolute; height:20px; width:20px;
+  left:3px; top:2px;
+  background:#fff;
+  border-radius:50%;
+  transition:.2s;
+}
+.switch input:checked + .slider{
+  background:rgba(255,42,42,.45);
+  border-color:rgba(255,42,42,.55);
+}
+.switch input:checked + .slider:before{transform:translateX(20px)}
+
+/* Bottle pill buttons */
+.pillGroup{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+.pillBtn{
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.05);
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:700;
+}
+.pillBtn.active{
+  border-color:rgba(255,42,42,.55);
+  box-shadow:0 0 0 3px rgba(255,42,42,.14);
+}
+
+/* Install tip */
+.tip{
+  margin-top:12px;
+  padding:10px 12px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.05);
+  color:rgba(231,238,252,.82);
+  font-size:13px;
+}
+
+/* ===== ABSOLUTE FIX: allow clicks on topbar ===== */
+.topbar, #btnSettings {
+  position: relative !important;
+  z-index: 999999 !important;
+  pointer-events: auto !important;
+}
+
+/* ===== ABSOLUTE FIX: modal must not block clicks unless open ===== */
+#settingsModal {
+  display: none !important;
+  pointer-events: none !important;
+}
+#settingsModal.open {
+  display: flex !important;
+  pointer-events: auto !important;
+  z-index: 999998 !important;
+}
+
+/* ===============================
+   INTRO OVERLAY (video intro)
+=============================== */
+
+.introOverlay{
+  position: fixed;
+  inset: 0;
+  z-index: 20000; /* above everything */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #0b0f19;
+}
+
+.introVideo{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* smooth fade out */
+.introOverlay.fadeOut{
+  opacity: 0;
+  transition: opacity .45s ease;
+  pointer-events: none;
+}
+
+.hidden{ display:none !important; }
+
+/* fallback */
+.introFallback{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(1200px 700px at 20% 10%, rgba(255,0,70,.20), transparent 55%),
+    radial-gradient(1200px 700px at 80% 20%, rgba(70,120,255,.18), transparent 60%),
+    linear-gradient(180deg, #050816, #070b14 55%, #050816);
+}
+
+.introBrand{
+  font-size: 40px;
+  letter-spacing: .2px;
+  filter: drop-shadow(0 15px 40px rgba(0,0,0,.55));
+}

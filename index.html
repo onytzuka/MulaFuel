@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>MulaFuel</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#0b0f19" />
+
+  <!-- iOS PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MulaFuel" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand" aria-label="MulaFuel">
+      <span class="brand-mula">Mula</span><span class="brand-fuel">Fuel</span>
+    </div>
+
+    <button id="btnSettings" class="iconBtn" type="button" aria-label="Settings" title="Settings">⚙︎</button>
+  </header>
+
+  <main class="app">
+
+    <!-- HOME -->
+    <section class="panel" id="homePanel">
+      <div class="hero">
+        <h1 id="homeTitle">Fresh, natural smoothies for training days.</h1>
+        <p class="muted" id="homeSubtitle">Pre + Post workout. No protein powders. Just real ingredients.</p>
+      </div>
+
+      <div class="filters">
+        <div class="segmented" role="tablist" aria-label="Goal filter">
+          <button class="segBtn active" data-goal="all" type="button">All</button>
+          <button class="segBtn" data-goal="pre" type="button">Pre</button>
+          <button class="segBtn" data-goal="post" type="button">Post</button>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="Time filter">
+          <button class="segBtn2 active" data-time="all" type="button">Anytime</button>
+          <button class="segBtn2" data-time="morning" type="button">8–9am</button>
+          <button class="segBtn2" data-time="midday" type="button">11–12pm</button>
+          <button class="segBtn2" data-time="evening" type="button">5–6pm</button>
+        </div>
+
+        <input
+          id="search"
+          class="search"
+          type="search"
+          placeholder="Search: banana, kurma, yogurt…"
+          autocomplete="off"
+        />
+      </div>
+
+      <div id="recipeGrid" class="grid"></div>
+    </section>
+
+    <!-- RECIPE -->
+    <section class="panel hidden" id="recipePanel">
+      <button id="btnBack" class="btn ghost" type="button">← Back</button>
+
+      <div class="recipeHead">
+        <h2 id="recipeTitle"></h2>
+        <div id="recipeMeta" class="muted"></div>
+      </div>
+
+      <div id="metaPills" class="pillRow">
+        <span id="goalPill" class="pill"></span>
+        <span id="timePill" class="pill"></span>
+        <span id="yieldPill" class="pill"></span>
+      </div>
+
+      <div class="pillRow">
+        <span class="pill">Prep: <strong id="prepTime"></strong></span>
+        <span class="pill">Blend: <strong id="blendTime"></strong></span>
+      </div>
+
+      <div class="card">
+        <h3>Ingredients</h3>
+        <ul id="ingredientList"></ul>
+      </div>
+
+      <div class="card" id="stepsCard">
+        <h3>Step-by-step</h3>
+        <p class="muted">Big buttons + GIF guidance</p>
+
+        <div class="muted" id="stepCount"></div>
+
+        <h4 id="stepTitle"></h4>
+        <p id="stepText"></p>
+
+        <img id="stepGif" alt="Instruction" loading="lazy" />
+
+        <div class="row rowBetween">
+          <button id="btnPrev" class="btn ghost" type="button">Previous</button>
+          <button id="btnDone" class="btn" type="button">Next</button>
+        </div>
+      </div>
+
+      <button id="btnStart" class="btn primary full" type="button">Start Step-by-Step</button>
+    </section>
+
+  </main>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modalCard">
+      <div class="row rowBetween">
+        <h3 class="modalTitle">Settings</h3>
+        <button id="btnCloseSettings" class="iconBtn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="rowSetting">
+        <span>Language</span>
+        <select id="langSelect" class="select">
+          <option value="en">English</option>
+          <option value="bm">Bahasa Malaysia</option>
+        </select>
+      </div>
+
+      <div class="rowSetting">
+        <span>Sounds</span>
+        <label class="switch">
+          <input type="checkbox" id="toggleSounds" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="rowSetting">
+        <span>Auto-scale to bottle size</span>
+        <label class="switch">
+          <input type="checkbox" id="toggleScale" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="rowSetting">
+        <span>Bottle size</span>
+        <div class="pillGroup">
+          <button class="pillBtn" data-bottle="300" type="button">300ml</button>
+          <button class="pillBtn" data-bottle="500" type="button">500ml</button>
+          <button class="pillBtn" data-bottle="custom" type="button">Custom</button>
+        </div>
+      </div>
+
+      <input id="customBottle" class="input" type="number" placeholder="Custom ml (150–1200)" style="display:none" />
+
+      <div class="rowSetting">
+        <span>Voice accent</span>
+        <select id="voiceAccentSelect" class="select">
+          <option value="ms-MY">Malay (ms-MY)</option>
+          <option value="id-ID">Indo (id-ID)</option>
+          <option value="en-US">English</option>
+        </select>
+      </div>
+
+      <div class="tip" id="installTip">
+        Tip: iPhone Safari → Share → Add to Home Screen
+      </div>
+    </div>
+  </div>
+
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+
+ <script>
+/* =====================================================
+   SETTINGS MODAL — FORCE SAFE BEHAVIOUR
+   (no dependency on app.js)
+===================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  const modal = document.getElementById("settingsModal");
+  const openBtn = document.getElementById("btnSettings");
+  const closeBtn = document.getElementById("btnCloseSettings");
+
+  console.log("[Settings init]", { modal, openBtn, closeBtn });
+
+  if (!modal || !openBtn || !closeBtn) {
+    console.warn("Settings elements missing");
+    return;
+  }
+
+  /* 🔒 FORCE CLOSED ON LOAD */
+  modal.classList.remove("open");
+  modal.style.display = "none";
+
+  function openModal() {
+    modal.style.display = "flex";
+    modal.classList.add("open");
+  }
+
+  function closeModal() {
+    modal.style.display = "none";
+    modal.classList.remove("open");
+  }
+
+  /* OPEN */
+  openBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    openModal();
+  });
+
+  /* CLOSE (X button) */
+  closeBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    closeModal();
+  });
+
+  /* CLOSE (tap outside) */
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  /* CLOSE (ESC key) */
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
+});
+</script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  }
+</script>
+
+</body>
+</html>

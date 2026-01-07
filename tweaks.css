@@ -1,0 +1,39 @@
+/* tweaks.css — safe overrides (doesn't break your main styles.css) */
+
+/* Keep your app width premium & balanced */
+.app{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+/* Recipe page should not become narrow/center weirdly */
+#recipePanel{
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Make cards fill naturally */
+#recipePanel .card{
+  width: 100%;
+}
+
+/* Step image always clean */
+#stepsCard img{
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+/* Timer buttons match your app buttons */
+.mfTimerBtns .btn{
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 14px;
+}
+
+/* Search always full width */
+.search{
+  width: 100%;
+}
